@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --color-marca: #1D4ED8;
+  --color-marca-claro: #3B82F6;
+  --color-marca-fundo: #EFF4FF;
+  --color-fundo: #F5F7FA;
+  --color-texto: #1F2933;
+  --color-texto-2: #6B7280;
+  --color-borda: #E5E7EB;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  background: var(--color-fundo);
+  color: var(--color-texto);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Números alinhados em tabelas e valores */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* Código SQL na seção Banco de Dados */
+pre.sql {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  white-space: pre;
+  overflow: auto;
+}
+
+@keyframes entrar { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.animar-entrada { animation: entrar .18s ease-out; }
+
+/* ---------- Impressão (comprovante da OS) ---------- */
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; }
+  .nao-imprimir { display: none !important; }
+  .so-impressao { display: block !important; }
+  .folha { box-shadow: none !important; border: 0 !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+}
+.so-impressao { display: none; }
