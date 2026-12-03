@@ -27,7 +27,13 @@ Aluno: **Rômulo Fernando Ferreira Quintas** (trabalho individual).
 
 ## 1. Apresentação
 
-**Link do sistema hospedado:** `https://SEU-PROJETO.vercel.app` *(preencha depois do deploy, seção 12)*
+### 🔗 Sistema no ar: **https://zezinho-assistenciaproject-bd1.vercel.app**
+
+- Área da loja: https://zezinho-assistenciaproject-bd1.vercel.app/painel
+- Página do cliente: https://zezinho-assistenciaproject-bd1.vercel.app/acompanhar
+- Seção acadêmica (modelo, dicionário e consultas SQL): https://zezinho-assistenciaproject-bd1.vercel.app/banco
+
+**Não há usuário e senha** (justificativa na seção 13). Ao abrir, escolha no topo da tela o **"Funcionário em atendimento"**: Marcos Gerente (gerente), **Paula Atendente** (atendente, sugerida para testar), Rafael Técnico, Lívia Técnica ou Diego Martins (técnicos).
 
 O sistema tem duas partes:
 
@@ -46,7 +52,15 @@ O sistema tem duas partes:
 |---|---|
 | ![Estoque insuficiente](docs/prints/05_estoque_insuficiente.jpg) | ![Celular](docs/prints/06_celular_ordens.jpg) |
 
-**Para testar rápido**, na página do cliente use OS **3** com CPF **333.444.555-66** ou OS **1** com CPF **111.222.333-44**. Na área da loja, escolha no topo da tela o funcionário em atendimento (ex.: Paula Atendente).
+**Para testar a página do cliente** (`/acompanhar`), use um destes pares (com CPF errado, nada é exibido):
+
+| Nº da OS | CPF | Situação |
+|---|---|---|
+| 32 | 333.444.555-66 | Entregue, com fluxo completo e garantia |
+| 21 | 777.444.555-66 | Pronta para retirar |
+| 23 | 234.234.234-23 | Aguardando peça |
+| 30 | 456.456.456-45 | Aguardando aprovação |
+| 31 | 666.333.444-55 | Aberta |
 
 > **Atenção:** todos os dados são fictícios. Como o sistema não tem login (seção 13), qualquer pessoa com o link consegue ler e alterar os dados. Não cadastre dados reais.
 
@@ -700,7 +714,7 @@ Abra `http://localhost:5173`. Para gerar a versão de produção: `npm run build
 2. Em vercel.com, **Add New > Project** e importe o repositório. A Vercel detecta o Vite sozinha (build `npm run build`, saída `dist`).
 3. Em **Environment Variables**, adicione `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY` com os mesmos valores do `.env`.
 4. Clique em **Deploy**. O `vercel.json` já faz as rotas do React funcionarem ao recarregar a página.
-5. Coloque o link gerado na seção 1 deste README.
+5. Coloque o link gerado na seção 1 deste README. Use o domínio principal (`nome-do-projeto.vercel.app`), não o endereço com código da publicação (`...-xxxxxxx-usuario-projects.vercel.app`): esse segundo pede login da Vercel.
 
 ### Recriar o diagrama
 
